@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output & archives
+dist/
+*.zip
+
+# Mirrored local extension build artifacts inside src/
+src/assets/
+src/icons/
+src/content.js
+src/service-worker.js
+src/popup.html
+src/options.html
+src/pdf-reader.html
+src/pdf.worker.min.mjs
+src/manifest.json
+
+# Logs & OS files
+*.log
+.DS_Store
