@@ -1,8 +1,23 @@
 # Translate ETS — Chrome Extension (Google Translate + Dunno + AI Context & PDF Book Library)
 
-Chrome Extension (Manifest V3) được xây dựng bằng **TypeScript + React + Vite + Tailwind CSS + shadcn/ui + Virtua**, kết hợp dịch nhanh khi bôi từ trên web và trình đọc & quản lý thư viện sách PDF chuyên sâu:
+Chrome Extension (Manifest V3) được xây dựng bằng **TypeScript + React + Vite + Tailwind CSS + shadcn/ui + Virtua**, kết hợp dịch nhanh khi bôi từ trên web và trình đọc & quản lý thư viện sách PDF chuyên sâu.
 
-### Tính năng nổi bật
+---
+
+## Hình ảnh Demo Giao diện
+
+### 1. Bảng dịch nổi trên trang (Google Translate + 4 Chế độ AI Ngữ cảnh + Từ điển Dunno)
+![Bảng dịch nổi trên trang](docs/screenshots/demo-inpage-popover.png)
+
+### 2. Thư viện Sách PDF & Trình đọc Tương tác (`IndexedDB` + `Virtua`)
+![Thư viện Sách PDF](docs/screenshots/demo-pdf-library.png)
+
+### 3. Trang Cấu hình AI (OpenAI-Compatible) & Từ điển Dunno
+![Cấu hình AI & Từ điển](docs/screenshots/demo-options-ai.png)
+
+---
+
+## Tính năng nổi bật
 
 1. **Bôi từ & Dịch nhanh trên mọi trang web (Shadow DOM Popover)**:
    - **Google Translate API**: Port từ [`matheuss/google-translate-api`](https://github.com/matheuss/google-translate-api) (`translate_a/single` + token generator `sM/TKK` + fallback `batchexecute` RPC & Google TTS).
