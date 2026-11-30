@@ -14,7 +14,7 @@ function createManifest(prefix = '') {
     manifest_version: 3,
     name: 'Translate ETS — Google, Dunno & AI Context',
     short_name: 'Translate ETS',
-    version: '2.1.0',
+    version: '2.1.1',
     description:
       'Bôi từ và dịch nhanh kết hợp Google Translate API, Từ điển Dunno, AI dịch theo ngữ cảnh (OpenAI-compatible) và Trình đọc PDF tương tác.',
     icons: {
@@ -25,6 +25,9 @@ function createManifest(prefix = '') {
     },
     permissions: ['storage', 'contextMenus', 'activeTab'],
     host_permissions: ['<all_urls>'],
+    content_security_policy: {
+      extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+    },
     background: {
       service_worker: `${prefix}service-worker.js`,
       type: 'module'
@@ -57,7 +60,9 @@ function createManifest(prefix = '') {
         resources: [
           `${prefix}icons/*`,
           `${prefix}pdf-reader.html`,
-          `${prefix}pdf.worker.min.mjs`
+          `${prefix}pdf.worker.min.mjs`,
+          `${prefix}wasm/*`,
+          `${prefix}standard_fonts/*`
         ],
         matches: ['<all_urls>']
       }
@@ -130,11 +135,19 @@ async function runBuild() {
     }
   });
 
-  // Copy icons & PDF.js worker into dist
+  // Copy icons, PDF.js worker, WASM decoders (JBIG2/OpenJPEG/QCMS) & standard fonts into dist
   fs.cpSync(resolve(rootDir, 'icons'), resolve(distDir, 'icons'), { recursive: true });
   fs.copyFileSync(
     resolve(rootDir, 'node_modules/pdfjs-dist/build/pdf.worker.min.mjs'),
     resolve(distDir, 'pdf.worker.min.mjs')
+  );
+  fs.cpSync(resolve(rootDir, 'node_modules/pdfjs-dist/wasm'), resolve(distDir, 'wasm'), {
+    recursive: true
+  });
+  fs.cpSync(
+    resolve(rootDir, 'node_modules/pdfjs-dist/standard_fonts'),
+    resolve(distDir, 'standard_fonts'),
+    { recursive: true }
   );
 
   // Write dist/manifest.json
@@ -166,6 +179,10 @@ async function runBuild() {
   );
   fs.cpSync(resolve(distDir, 'assets'), resolve(srcDir, 'assets'), { recursive: true });
   fs.cpSync(resolve(distDir, 'icons'), resolve(srcDir, 'icons'), { recursive: true });
+  fs.cpSync(resolve(distDir, 'wasm'), resolve(srcDir, 'wasm'), { recursive: true });
+  fs.cpSync(resolve(distDir, 'standard_fonts'), resolve(srcDir, 'standard_fonts'), {
+    recursive: true
+  });
 
   console.log('\n✅ Build complete! Output ready in dist/ (and synced to root & src/).');
 }

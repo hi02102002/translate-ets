@@ -8,6 +8,8 @@ dist/
 # Mirrored local extension build artifacts inside src/
 src/assets/
 src/icons/
+src/wasm/
+src/standard_fonts/
 src/content.js
 src/service-worker.js
 src/popup.html

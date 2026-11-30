@@ -5,6 +5,7 @@ import {
   GlobalWorkerOptions,
   TextLayer,
   setLayerDimensions,
+  VerbosityLevel,
   type PDFDocumentProxy,
   type PDFPageProxy
 } from 'pdfjs-dist';
@@ -59,6 +60,17 @@ import {
 } from '../lib/pdf-library';
 
 GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.min.mjs', window.location.href).toString();
+const PDF_WASM_URL = new URL('./wasm/', window.location.href).toString();
+const PDF_FONTS_URL = new URL('./standard_fonts/', window.location.href).toString();
+
+function openPdfDocument(data: ArrayBuffer): Promise<PDFDocumentProxy> {
+  return getDocument({
+    data,
+    wasmUrl: PDF_WASM_URL,
+    standardFontDataUrl: PDF_FONTS_URL,
+    verbosity: VerbosityLevel.ERRORS
+  }).promise;
+}
 
 export type PdfReadingTheme = 'light' | 'sepia' | 'dark';
 
@@ -860,7 +872,7 @@ export const PdfReaderApp: React.FC = () => {
           throw new Error('Không tìm thấy dữ liệu sách trong thư viện.');
         }
 
-        const doc = await getDocument({ data: bytes.slice(0) }).promise;
+        const doc = await openPdfDocument(bytes.slice(0));
         await measureFirstPageBaseSize(doc);
         const outlineTree = await extractPdfOutlineTree(doc);
         setTocItems(outlineTree);
@@ -919,7 +931,7 @@ export const PdfReaderApp: React.FC = () => {
         const workerCopy = rawBuffer.slice(0);
         const storageCopy = rawBuffer.slice(0);
 
-        const doc = await getDocument({ data: workerCopy }).promise;
+        const doc = await openPdfDocument(workerCopy);
         await measureFirstPageBaseSize(doc);
         const [coverDataUrl, outlineTree] = await Promise.all([
           existing?.coverDataUrl
